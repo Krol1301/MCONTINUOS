@@ -1,0 +1,1894 @@
+---
+title: "MODELOS CONTINUOS"  # Título principal del documento
+subtitle: "TALLER No. 2"  # Subtítulo del documento
+date: today  # Fecha actual en formato español
+author:  # Información sobre los autores
+  - name: Nicol Dayana Aguirre Moreno <br> Diana Carolina Ávila García <br> Jeinssy Paola González Buitrago  # Nombres de los autores, separados por <br> para salto de línea en HTML
+    affiliation: "Escuela Superior de Administración Pública"  # Afiliación de los autores (nombre de la universidad)
+    affiliation-url: "https://www.esap.edu.co/"  # URL que lleva a la página web de la universidad
+title-block-banner: "#1B79DB"  # Color del banner de título en formato hexadecimal
+lang: es  # Idioma del documento, en este caso en español
+format:
+  html:  # Formato de salida en HTML
+    page-layout: full  # Configura el diseño de la página para usar el ancho completo
+    fontsize: 14pt  # Tamaño de la fuente del documento (16 puntos)
+    toc: true  # Activa la tabla de contenido
+    toc-location: right  # Ubicación de la tabla de contenido (a la izquierda)
+    number-sections: true  # Activa la numeración de las secciones
+    code-fold: true  # Permite ocultar el código, mostrando solo un resumen con "Ver código"
+    code-summary: "Ver código"  # El texto mostrado para los resúmenes de código oculto
+    html-math-method: katex  # Usa Katex para representar las fórmulas matemáticas en HTML
+    smooth-scroll: true  # Activa el desplazamiento suave al navegar por la página
+    link-external-icon: true  # Muestra un ícono en los enlaces externos
+    link-external-newwindow: true  # Los enlaces externos se abren en una nueva ventana
+    citations-hover: true  # Activa el efecto hover (desplegar) en las citas
+    footnotes-hover: true  # Activa el efecto hover (desplegar) en las notas al pie
+    theme: "dark"  # Opción de tema alternativo con mayor contraste
+    highlight-style: "Monokai"  # Resaltado de código con contraste
+    code-overflow: "scroll"  # Controla desbordamiento de código en pantallas pequeñas
+    favicon: "favicon.ico"  # Favicon para el sitio web
+    background-color: "#B3DDF2"  # Fondo azul baby para todo el documento
+    text-align: justify  # Alineación justificada para el texto
+    color: "#333333"  # Color del texto (gris oscuro para mejorar la legibilidad)
+    link-color: "#3892f8"  # Color de los enlaces (azul)
+    heading-color: "#3892f8"  # Color de los encabezados (azul)
+editor: visual  # Usa el editor visual para la creación del documento en RStudio
+knitr:
+  opts_chunk:  # Opciones predeterminadas para los bloques de código (chunks) de R
+    message: false  # Mostrar mensajes generados por el código
+    warning: false  # Mostrar advertencias si es necesario
+    fig.align: "center"  # Alinea las figuras generadas al centro
+    fig.width: 6  # Ajusta el tamaño de las figuras a 6 unidades
+    fig.height: 6  # Ajusta la altura de las figuras a 6 unidades
+    out.width: "70%"  # Asegura que las figuras se adapten al 70% del ancho disponible
+---
+
+```{=html}
+<div style="position: absolute; top: 10px; right: 10px;">
+  <img src="Logo_ESAP.png" alt="Logo Universidad ESAP" style="width: 360px; height: auto;">
+</div>
+```
+
+```{=html}
+<style type="text/css">
+  body {
+    font-size: 130%;
+    text-align: justify;
+  }
+</style>
+```
+
+# .Activar Paquetes
+
+```{r}
+# Verificar, instalar y activar el paquete "tidyverse"
+if (!require(tidyverse)) {
+  install.packages("tidyverse")
+}
+library(tidyverse)
+
+# Verificar, instalar y activar el paquete "kableExtra"
+if (!require(kableExtra)) {
+  install.packages("kableExtra")
+}
+library(kableExtra)
+
+
+# Verificar, instalar y activar el paquete "dplyr"
+if (!require(dplyr)) {
+  install.packages("dplyr")
+}
+library(dplyr)
+```
+
+[@tidyverse; @kableExtra; @dplyr]
+
+# .Distribución Normal
+
+La distribución normal, también conocida como distribución gaussiana o campana de Gauss, es la distribución de probabilidad continua más importante en la estadística.
+
+Su importancia radica en que muchos fenómenos naturales, sociales y económicos siguen este patrón.
+
+La distribución normal es la distribución de probabilidad continua más usada en estadística y una herramienta fundamental para modelar una inmensa variedad de fenómenos en las ciencias, la ingeniería y la economía. Su popularidad se debe a una propiedad matemática conocida como el Teorema del Límite Central, que establece que la suma o el promedio de un gran número de variables aleatorias independientes (sin importar su distribución original) tiende a seguir una distribución normal.
+
+**Características Clave**
+
+La distribución normal es un tipo de distribución de probabilidad continua. Esto significa que la variable aleatoria puede tomar cualquier valor dentro de un rango determinado. Se representa por una curva simétrica en forma de campana, donde la mayor parte de los datos se agrupan alrededor del valor central.
+
+**Forma de Campana:** La distribución es simétrica alrededor de su media, creando una curva con forma de campana. El punto más alto de la campana es la media.
+
+**Media, Mediana y Moda Coincidentes:** En una distribución normal perfecta, estos tres valores son iguales y se encuentran en el centro de la curva.
+
+**Asintótica al Eje Horizontal:** La curva se extiende indefinidamente en ambas direcciones, acercándose al eje x pero sin llegar a tocarlo.
+
+**Regla Empírica:** Alrededor del 68% de los datos se encuentran dentro de una desviación estándar de la media **(μ±σ)**, el 95% dentro de dos desviaciones estándar **(μ±2σ)**, y el 99.7% dentro de tres desviaciones estándar **(μ±3σ)**.
+
+**Parámetros**
+
+La distribución normal está completamente definida por dos parámetros:
+
+**Media (μ):** Indica la ubicación del centro de la curva y el valor más probable.
+
+**Varianza** $\sigma^2$ o Desviación Estándar (σ): Mide la dispersión o variabilidad de los datos. Una σ grande resulta en una curva más ancha y aplanada, mientras que una σ pequeña crea una curva más estrecha y alta.
+
+**Fórmulas**
+
+La fórmula principal de la distribución normal es la función de densidad de probabilidad (FDP). Esta función no calcula la probabilidad de un punto exacto, sino la densidad de probabilidad en ese punto.
+
+Función de Densidad de Probabilidad (FDP):
+
+$$f(x)=\frac{1}{\sigma \sqrt{2\pi}} e^{-\frac{(x-\mu)^2}{2\sigma^2}}$$
+
+Donde:
+
+$x$ es el valor de la variable aleatoria.
+
+$μ$ es la media.
+
+$σ$ es la desviación estándar.
+
+$e$ es el número de Euler (aproximadamente 2.71828).
+
+$π$ es la constante pi (aproximadamente 3.14159).
+
+Para calcular probabilidades, se utiliza la distribución normal estándar, que tiene una media de 0 y una desviación estándar de 1. Cualquier variable normal puede estandarizarse usando la siguiente fórmula:
+
+Fórmula de Estandarización (puntuación Z):
+
+$$
+Z = \frac{X - \mu}{\sigma}
+$$ La puntuación Z nos dice cuántas desviaciones estándar está un valor dado de la media. Luego, se usan tablas o software estadístico para encontrar las probabilidades correspondientes.
+
+# .Ejercicio 1
+
+En una alcaldía municipal, el tiempo de atención a los ciudadanos para trámites de licencias tiene una distribución normal con media de 25 minutos y desviación estándar de 4 minutos.
+
+Se desea calcular la probabilidad de que un ciudadano sea atendido en menos de 30 minutos.
+
+**Parámetros**
+
+```{r}
+media <- 25
+desviacion_estandar <- 4
+
+```
+
+## .Solución Incisos
+
+Se desea calcular la probabilidad de que un ciudadano sea atendido en menos de 30 minutos.
+
+::: panel-tabset
+## Respuesta
+
+```{r}
+media <- 25
+desviacion_estandar <- 4
+
+prob_menos_de_30 <- pnorm(30, mean = media, sd = desviacion_estandar)
+
+cat("a)", round(prob_menos_de_30, 4), "\n")
+```
+
+La probabilidad de que un ciudadano sea atendido en menos de 30 minutos es aproximadamente: 0.8944=89.44%
+
+Es decir, cerca del 89.44% de los ciudadanos serán atendidos antes de 30 minutos.
+
+## Gráfica
+
+```{r}
+media <- 25
+desviacion_estandar <- 4
+
+rango <- c(media - 3 * desviacion_estandar, media + 3 * desviacion_estandar)
+
+ggplot(data.frame(x = rango), aes(x = x)) +  # Curva de la distribución normal
+  stat_function(fun = dnorm, args = list(mean = media, sd = desviacion_estandar), 
+                n = 500, color = "black") +  # Resaltar el área de interés (X < 30)
+  geom_area(stat = "function", fun = dnorm, args = list(mean = media, sd = desviacion_estandar),
+            fill = "steelblue", xlim = c(rango[1], 30), alpha = 0.5) +  # Etiquetas y títulos
+  labs(title = "Distribucion Normal",
+       subtitle = "Probabilidad de ser atendido en menos de 30 minutos",
+       x = "Tiempo en minutos",
+       y = "Densidad de Probabilidad") +
+  theme_bw() +  # Línea para el valor de 30
+  geom_vline(xintercept = 30, linetype = "dashed", color = "red") +
+  geom_text(aes(x = 30, y = 0.08, label = "30 minutos"),
+            hjust = -0.1, vjust = -1)
+```
+
+La gráfica muestra que la mayor parte de los tiempos de atención se concentran alrededor de 25 minutos. El área sombreada representa la probabilidad de que un ciudadano sea atendido en menos de 30 minutos, la cual es aproximadamente del 89.44%.
+:::
+
+# .Ejercicio 2
+
+El número de solicitudes diarias recibidas en una oficina de atención ciudadana sigue una distribución normal con media de 120 solicitudes y desviación estándar de 15 solicitudes.
+
+¿Cuál es la probabilidad de que en un día se reciban más de 140 solicitudes?
+
+**Parámetros**
+
+```{r}
+media <- 120
+desviacion_estandar <- 15
+```
+
+## .Solución Incisos
+
+¿Cuál es la probabilidad de que en un día se reciban más de 140 solicitudes?
+
+::: panel-tabset
+## Respuesta
+
+```{r}
+prob_mas_de_140 <- 1 - pnorm(140, mean = media, sd = desviacion_estandar)
+
+cat("a)", round(prob_mas_de_140, 4), "\n")
+```
+
+La probabilidad de recibir más de 140 solicitudes en un día es aproximadamente del 9.12%.
+
+## Gráfica
+
+```{r}
+media <- 120
+desviacion_estandar <- 15
+
+rango <- c(media - 3 * desviacion_estandar,
+           media + 3 * desviacion_estandar)
+
+ggplot(data.frame(x = rango), aes(x = x)) +
+
+  # Curva de la distribución normal
+  stat_function(
+    fun = dnorm,
+    args = list(mean = media, sd = desviacion_estandar),
+    n = 500,
+    color = "black"
+  ) +
+
+  # Resaltar el área de interés (X > 140)
+  geom_area(
+    stat = "function",
+    fun = dnorm,
+    args = list(mean = media, sd = desviacion_estandar),
+    fill = "steelblue",
+    xlim = c(140, rango[2]),
+    alpha = 0.5
+  ) +
+
+  # Etiquetas y títulos
+  labs(
+    title = "Distribución Normal",
+    subtitle = "Probabilidad de recibir más de 140 solicitudes",
+    x = "Número de solicitudes",
+    y = "Densidad de Probabilidad"
+  ) +
+
+  theme_bw() +
+
+  # Línea para el valor de 140
+  geom_vline(
+    xintercept = 140,
+    linetype = "dashed",
+    color = "red"
+  ) +
+
+  geom_text(
+    aes(x = 140, y = 0.005, label = "140 solicitudes"),
+    hjust = -0.1,
+    vjust = -1
+  )
+```
+
+La gráfica muestra la distribución normal del número de solicitudes diarias en la oficina. El área sombreada en azul representa la probabilidad de recibir más de 140 solicitudes en un día, la cual es baja, aproximadamente del 9.12%.
+:::
+
+# .Ejercicio 3
+
+El puntaje obtenido por funcionarios públicos en una evaluación de desempeño sigue una distribución normal con media de 75 puntos y desviación estándar de 8 puntos.
+
+A)  La probabilidad de que un funcionario obtenga entre 70 y 85 puntos.
+
+B)  Determinar el puntaje mínimo que debe obtener un funcionario para estar en el 90% superior de desempeño.
+
+**Parámetros**
+
+```{r}
+media <- 75
+desviacion_estandar <- 8
+
+```
+
+## .Solución Incisos
+
+::::: panel-tabset
+## Inciso A
+
+A)  La probabilidad de que un funcionario obtenga entre 70 y 85 puntos.
+
+::: panel-tabset
+## Respuesta
+
+```{r}
+media <- 75
+desviacion_estandar <- 8
+
+prob_c_superior <- pnorm(85, mean = media, sd = desviacion_estandar)
+prob_c_inferior <- pnorm(70, mean = media, sd = desviacion_estandar)
+
+prob_c <- prob_c_superior - prob_c_inferior
+
+cat("c)", round(prob_c, 4), "\n")
+```
+
+La probabilidad de que un funcionario obtenga entre 70 y 85 puntos es aproximadamente 62.84%
+
+## Gráfica
+
+```{r}
+media <- 75
+desviacion_estandar <- 8
+
+rango <- c(media - 3 * desviacion_estandar,
+           media + 3 * desviacion_estandar)
+
+ggplot(data.frame(x = rango), aes(x = x)) +
+
+  # Curva de distribución normal
+  stat_function(
+    fun = dnorm,
+    args = list(mean = media, sd = desviacion_estandar),
+    n = 500,
+    color = "black"
+  ) +
+
+  # Área entre 70 y 85
+  geom_area(
+    stat = "function",
+    fun = dnorm,
+    args = list(mean = media, sd = desviacion_estandar),
+    fill = "purple",
+    xlim = c(70, 85),
+    alpha = 0.5
+  ) +
+
+  # Etiquetas y títulos
+  labs(
+    title = "Distribución Normal",
+    subtitle = "Probabilidad de obtener entre 70 y 85 puntos",
+    x = "Puntaje",
+    y = "Densidad de Probabilidad"
+  ) +
+
+  theme_bw() +
+
+  # Líneas verticales
+  geom_vline(xintercept = 70,
+             linetype = "dashed",
+             color = "red") +
+
+  geom_vline(xintercept = 85,
+             linetype = "dashed",
+             color = "red") +
+
+  # Etiquetas
+  geom_text(aes(x = 70, y = 0.01, label = "70"),
+            hjust = 1.1,
+            vjust = -1) +
+
+  geom_text(aes(x = 85, y = 0.01, label = "85"),
+            hjust = -0.1,
+            vjust = -1)
+```
+
+La gráfica muestra la distribución normal de los puntajes de los funcionarios públicos. El área sombreada representa la probabilidad de que un funcionario obtenga entre 70 y 85 puntos en la evaluación de desempeño. Se observa que una gran parte de los funcionarios se concentra en este intervalo, con una probabilidad aproximada del 62.84%.
+:::
+
+## Inciso B
+
+B)  Determinar el puntaje mínimo que debe obtener un funcionario para estar en el 90% superior de desempeño.
+
+::: panel-tabset
+## Respuesta
+
+```{r}
+media <- 75
+desviacion_estandar <- 8
+
+# Puntaje para estar en el 90% superior
+puntaje_minimo <- qnorm(0.90,
+                        mean = media,
+                        sd = desviacion_estandar)
+
+cat("b)", round(puntaje_minimo, 2), "\n")
+```
+
+El funcionario debe obtener aproximadamente 85.25 puntos para estar dentro del 90% superior de desempeño.
+
+## Gráfica
+
+```{r}
+media <- 75
+desviacion_estandar <- 8
+
+# Puntaje mínimo para estar en el 90% superior
+puntaje_minimo <- qnorm(0.90,
+                        mean = media,
+                        sd = desviacion_estandar)
+
+rango <- c(media - 3 * desviacion_estandar,
+           media + 3 * desviacion_estandar)
+
+ggplot(data.frame(x = rango), aes(x = x)) +
+
+  # Curva de distribución normal
+  stat_function(
+    fun = dnorm,
+    args = list(mean = media, sd = desviacion_estandar),
+    n = 500,
+    color = "black"
+  ) +
+
+  # Área del 10% superior
+  geom_area(
+    stat = "function",
+    fun = dnorm,
+    args = list(mean = media, sd = desviacion_estandar),
+    fill = "purple",
+    xlim = c(puntaje_minimo, rango[2]),
+    alpha = 0.5
+  ) +
+
+  # Títulos
+  labs(
+    title = "Distribución Normal",
+    subtitle = "Funcionarios con puntaje superior a 85.25",
+    x = "Puntaje",
+    y = "Densidad de Probabilidad"
+  ) +
+
+  theme_bw() +
+
+  # Línea vertical del puntaje mínimo
+  geom_vline(
+    xintercept = puntaje_minimo,
+    linetype = "dashed",
+    color = "red"
+  ) +
+
+  # Etiqueta del puntaje
+  geom_text(
+    aes(x = puntaje_minimo,
+        y = 0.01,
+        label = round(puntaje_minimo, 2)),
+    hjust = -0.1,
+    vjust = -1
+  )
+```
+
+La gráfica muestra la distribución normal de los puntajes obtenidos por los funcionarios públicos. El área sombreada representa a los funcionarios que alcanzan un puntaje superior a 85.25 puntos, correspondientes al grupo con mejor desempeño. Esto indica que solo una pequeña proporción de funcionarios se ubica en el nivel más alto de evaluación.
+:::
+:::::
+
+# .Distribución Ji Cuadrado
+
+La distribución ji-cuadrado $x^2$ es una distribución de probabilidad continua definida solo para valores positivos, que surge de la suma de los cuadrados de variables normales estándar independientes, dependiendo de un parámetro llamado grados de libertad **(𝑘)**. Su media es **𝑘**, su varianza **2𝑘** y su forma varía según **𝑘**: es muy asimétrica para valores pequeños y se aproxima a una normal al crecer. Su función de densidad se expresa mediante la función gamma, y es fundamental en estadística porque se utiliza en pruebas de hipótesis (bondad de ajuste e independencia en tablas de contingencia), en la construcción de intervalos de confianza para varianzas y en la base de otras distribuciones como la t de Student y la F de Fisher. En términos intuitivos, mide la dispersión total al sumar cuadrados de desviaciones de normales, por lo que resulta clave para analizar varianzas y asociaciones entre variables.
+
+**Parámetros y Características**
+
+A diferencia de la distribución normal, la distribución ji cuadrado no está definida por una media y una desviación estándar, sino por un único parámetro:
+
+**Grados de libertad (v o df):** Este parámetro determina la forma de la distribución. A medida que los grados de libertad aumentan, la forma de la distribución se vuelve más simétrica y se aproxima a una distribución normal.
+
+**Valores No Negativos:** La variable ji cuadrado $x^2$ solo puede tomar valores positivos, ya que se calcula a partir de la suma de cuadrados. Por lo tanto, su curva comienza en cero y se extiende hacia la derecha.
+
+**Asimétrica a la Derecha:** La distribución es asimétrica con una cola larga hacia la derecha.
+
+**Media y Varianza:** La media de la distribución es igual a los grados de libertad **(μ=v)**, y la varianza es el doble de los grados de libertad $\sigma^2 = 2v$
+
+**Dominio: 𝑋≥0** (nunca toma valores negativos).
+
+**Función de densidad de probabilidad**
+
+$$
+f(x;k)=\frac{1}{2^{k/2}\Gamma(k/2)}x^{k/2-1}e^{-x/2}, \quad x>0
+$$
+
+**Usos principales en la estadística**
+
+La $x^2$ es fundamental en **estadística inferencial**. Algunos de sus usos:
+
+**Pruebas de hipótesis:**
+
+1.  **Chi-cuadrado de bondad de ajuste:** verificar si los datos observados se ajustan a una distribución teórica.
+
+2.  **Chi-cuadrado de independencia:** evaluar si dos variables categóricas son independientes en una tabla de contingencia.
+
+**Intervalos de confianza:** para la **varianza poblacional** de una normal, ya que está relacionada con la suma de cuadrados de normales.
+
+**Modelos más complejos:** forma parte de la familia de distribuciones asociadas a la **F de Fisher** y la **t de Student**, que también dependen de $x^2$
+
+**Familias de Curvas Chi Cuadrado**
+
+```{r}
+k_vals <- c(4, 5, 10)
+x <- seq(0, 40, length.out = 1000)
+df <- data.frame()
+for (k in k_vals) {  df <- rbind(df, data.frame(  x = x,    dens = dchisq(x, df = k),    k = factor(k)  ))}
+ggplot(df, aes(x = x, y = dens, color = k)) +
+  geom_line(size = 1.2) +
+  labs(    title = "Familia de curvas χ²",    subtitle = "Densidades para distintos grados de libertad",    x = "x",
+    y = "Densidad",    color = "Grados de libertad (k)"  ) +
+  theme_minimal(base_size = 14)
+```
+
+# .Ejercicio 4
+
+Para una distribución chi-cuadrada encuentre:
+
+A)  χ²0.02 cuando v = 18
+
+B)  χ²0.10 cuando v = 9
+
+C)  χ²0.05 cuando v = 30
+
+## .Solución Incisos
+
+:::::: panel-tabset
+## Inciso A
+
+A)  χ²0.02 cuando v = 18
+
+::: panel-tabset
+## Respuesta
+
+```{r}
+qchisq(0.02, df = 18, lower.tail = FALSE)
+```
+
+Con 18 grados de libertad, solo el 2% de los valores de la distribución chi-cuadrada quedan a la derecha de 32.34.
+
+## Gráfica
+
+```{r}
+# a) χ² con α = 0.02 y v = 18
+
+a <- qchisq(0.02, df = 18, lower.tail = FALSE)
+
+a
+
+grafico_chi <- function(df, alpha, critico, titulo){
+
+  x <- seq(0, critico + df*2, 0.1)
+  dens <- dchisq(x, df)
+
+  data <- data.frame(x = x, y = dens)
+
+  ggplot(data, aes(x, y)) +
+    
+    geom_line(color = "blue", size = 1.2) +
+    
+    geom_area(
+      data = subset(data, x >= critico),
+      aes(x, y),
+      fill = "red",
+      alpha = 0.5
+    ) +
+    
+    geom_vline(
+      xintercept = critico,
+      linetype = "dashed",
+      color = "red",
+      size = 1
+    ) +
+    
+    labs(
+      title = "Distribución Chi-cuadrado (a)",
+      subtitle = paste(
+        "df =", df,
+        ", α =", alpha,
+        ", crítico =", round(critico,2)
+      ),
+      x = "x",
+      y = "Densidad"
+    ) +
+    
+    theme_minimal(base_size = 14)
+}
+
+g1 <- grafico_chi(
+  df = 18,
+  alpha = 0.02,
+  critico = a,
+  titulo = "Distribución Chi-cuadrado (a)"
+)
+
+g1
+```
+
+La región roja representa el 2% de los valores más extremos a la derecha de la distribución chi-cuadrada con 18 grados de libertad.
+:::
+
+## Inciso B
+
+B)  χ²0.10 cuando v = 9
+
+::: panel-tabset
+## Respuesta
+
+```{r}
+qchisq(0.10, df = 9, lower.tail = FALSE)
+```
+
+Con 9 grados de libertad, el 10% de los valores queda por encima de 14.68.
+
+## Gráfica
+
+```{r}
+# b) χ² con α = 0.10 y v = 9
+
+b <- qchisq(0.10, df = 9, lower.tail = FALSE)
+
+b
+
+grafico_chi <- function(df, alpha, critico, titulo){
+
+  x <- seq(0, critico + df*2, 0.1)
+  dens <- dchisq(x, df)
+
+  data <- data.frame(x = x, y = dens)
+
+  ggplot(data, aes(x, y)) +
+    
+    geom_line(color = "blue", size = 1.2) +
+    
+    geom_area(
+      data = subset(data, x >= critico),
+      aes(x, y),
+      fill = "red",
+      alpha = 0.5
+    ) +
+    
+    geom_vline(
+      xintercept = critico,
+      linetype = "dashed",
+      color = "red",
+      size = 1
+    ) +
+    
+    labs(
+      title = "Distribución Chi-cuadrado (b)",
+      subtitle = paste(
+        "df =", df,
+        ", α =", alpha,
+        ", crítico =", round(critico,2)
+      ),
+      x = "x",
+      y = "Densidad"
+    ) +
+    
+    theme_minimal(base_size = 14)
+}
+
+g2 <- grafico_chi(
+  df = 9,
+  alpha = 0.10,
+  critico = b,
+  titulo = "Distribución Chi-cuadrado (b)"
+)
+
+g2
+```
+
+El área sombreada indica el 10% de los valores que se encuentran por encima del valor crítico en una distribución con 9 grados de libertad.
+:::
+
+## Inciso C
+
+C)  χ²0.05 cuando v = 30
+
+::: panel-tabset
+## Respuesta
+
+```{r}
+qchisq(0.05, df = 30, lower.tail = FALSE)
+```
+
+Con 30 grados de libertad, únicamente el 5% de los valores se encuentra a la derecha de 43.77.
+
+## Gráfica
+
+```{r}
+# c) χ² con α = 0.05 y v = 30
+
+c <- qchisq(0.05, df = 30, lower.tail = FALSE)
+
+c
+
+grafico_chi <- function(df, alpha, critico, titulo){
+
+  x <- seq(0, critico + df*2, 0.1)
+  dens <- dchisq(x, df)
+
+  data <- data.frame(x = x, y = dens)
+
+  ggplot(data, aes(x, y)) +
+    
+    geom_line(color = "blue", size = 1.2) +
+    
+    geom_area(
+      data = subset(data, x >= critico),
+      aes(x, y),
+      fill = "red",
+      alpha = 0.5
+    ) +
+    
+    geom_vline(
+      xintercept = critico,
+      linetype = "dashed",
+      color = "red",
+      size = 1
+    ) +
+    
+    labs(
+      title = "Distribución Chi-cuadrado (c)",
+      subtitle = paste(
+        "df =", df,
+        ", α =", alpha,
+        ", crítico =", round(critico,2)
+      ),
+      x = "x",
+      y = "Densidad"
+    ) +
+    
+    theme_minimal(base_size = 14)
+}
+
+g3 <- grafico_chi(
+  df = 30,
+  alpha = 0.05,
+  critico = c,
+  titulo = "Distribución Chi-cuadrado (c)"
+)
+
+g3
+```
+
+La zona roja muestra el 5% de los valores ubicados a la derecha del valor crítico para una distribución chi-cuadrada con 30 grados de libertad.
+:::
+::::::
+
+# .Ejercicio 5
+
+Para una distribución chi-cuadrada encuentre χ²α tal que:
+
+A)  P(X² \> χ²α) = 0.97 cuando ν = 6
+
+B)  P(X² \> χ²α) = 0.01 cuando ν = 22
+
+C)  P(42.980 \< X² \< χ²α) = 0.035 cuando ν = 28
+
+## .Solución Incisos
+
+:::::: panel-tabset
+## Inciso A
+
+A)  P(X² \> χ²α) = 0.97 cuando ν = 6
+
+::: panel-tabset
+## Respuesta
+
+```{r}
+# a) P(X² > χ²α) = 0.97 cuando ν = 6
+
+a <- qchisq(0.97, df = 6, lower.tail = FALSE)
+a
+```
+
+El valor encontrado indica el punto de la distribución chi-cuadrado con 6 grados de libertad donde el 97% del área queda a la derecha.
+
+## Gráfica
+
+```{r}
+
+library(ggplot2)
+
+plot_chisq_a <- function(df, region) {
+
+  x <- seq(0, qchisq(0.999, df), length.out = 1000)
+  y <- dchisq(x, df)
+
+  data <- data.frame(x = x, y = y)
+
+  shade <- subset(data, x > region)
+
+  ggplot(data, aes(x, y)) +
+    geom_line(color = "blue", size = 1) +
+    geom_area(data = shade,
+              aes(x, y),
+              fill = "red",
+              alpha = 0.4) +
+    labs(
+      title = paste("Distribución Chi-cuadrado con v =", df),
+      subtitle = "Inciso a",
+      x = expression(X^2),
+      y = "Densidad"
+    ) +
+    theme_minimal()
+}
+
+chi_a <- qchisq(0.97, df = 6, lower.tail = FALSE)
+
+plot_chisq_a(df = 6, region = chi_a)
+
+```
+
+La gráfica muestra la región de cola derecha correspondiente al 97% del área bajo la distribución chi-cuadrado con 6 grados de libertad.
+:::
+
+## Inciso B
+
+B)  P(X² \> χ²α) = 0.01 cuando ν = 22
+
+::: panel-tabset
+## Respuesta
+
+```{r}
+# b) P(X² > χ²α) = 0.01 cuando ν = 22
+
+b <- qchisq(0.01, df = 22, lower.tail = FALSE)
+b
+```
+
+El resultado representa el valor crítico de la distribución chi-cuadrado con 22 grados de libertad dejando solo el 1% del área en la cola derecha.
+
+## Gráfica
+
+```{r}
+
+library(ggplot2)
+
+plot_chisq_b <- function(df, region) {
+
+  x <- seq(0, qchisq(0.999, df), length.out = 1000)
+  y <- dchisq(x, df)
+
+  data <- data.frame(x = x, y = y)
+
+  shade <- subset(data, x > region)
+
+  ggplot(data, aes(x, y)) +
+    geom_line(color = "blue", size = 1) +
+    geom_area(data = shade,
+              aes(x, y),
+              fill = "red",
+              alpha = 0.4) +
+    labs(
+      title = paste("Distribución Chi-cuadrado con v =", df),
+      subtitle = "Inciso b",
+      x = expression(X^2),
+      y = "Densidad"
+    ) +
+    theme_minimal()
+}
+
+chi_b <- qchisq(0.01, df = 22, lower.tail = FALSE)
+
+plot_chisq_b(df = 22, region = chi_b)
+
+```
+
+La gráfica representa una cola derecha pequeña del 1% en una distribución chi-cuadrado con 22 grados de libertad, indicando un valor crítico alto.
+:::
+
+## Inciso C
+
+C)  P(42.980 \< X² \< χ²α) = 0.035 cuando ν = 28
+
+::: panel-tabset
+## Respuesta
+
+```{r}
+qchisq(0.015, df = 28, lower.tail = FALSE)
+
+```
+
+Representa el valor crítico de la distribución chi-cuadrado con 28 grados de libertad, dejando aproximadamente el 1.5% del área en la cola derecha de la distribución.
+
+## Gráfica
+
+```{r}
+
+library(ggplot2)
+
+plot_chisq <- function(df, region, alpha = 0.015, case = "c") {
+
+  x <- seq(0, qchisq(0.999, df), length.out = 1000)
+  y <- dchisq(x, df)
+
+  data <- data.frame(x = x, y = y)
+
+  if (case == "c") {
+    shade <- subset(data, x > region)
+  }
+
+  ggplot(data, aes(x, y)) +
+    geom_line(color = "blue", size = 1) +
+    geom_area(data = shade,
+              aes(x, y),
+              fill = "red",
+              alpha = 0.4) +
+    labs(
+      title = paste("Distribución Chi-cuadrado con v =", df),
+      subtitle = paste("Caso", case, "con región sombreada"),
+      x = "X²",
+      y = "Densidad"
+    ) +
+    theme_minimal()
+}
+
+p_left <- pchisq(42.980, df = 28)
+target_prob <- p_left + 0.015
+
+chi_c <- qchisq(target_prob, df = 28)
+
+plot_chisq(df = 28, region = chi_c, case = "c")
+
+
+```
+
+La gráfica muestra la región crítica en la cola derecha de la distribución chi-cuadrado con 28 grados de libertad, correspondiente aproximadamente al 1.5% del área total.
+:::
+::::::
+
+# .Distribución T de Student
+
+La distribución t de Student es una distribución de probabilidad continua que surge al estimar la media de una población normalmente distribuida cuando el tamaño de la muestra es pequeño y la varianza poblacional es desconocida. Fue introducida en 1908 por William Sealy Gosset bajo el seudónimo de Student.
+
+Matemáticamente, si Z es una variable aleatoria con distribución normal estándar N(0,1) y V es una variable con distribución chi-cuadrado con v grados de libertad, independientes entre sí, entonces la variable
+
+$$T = \frac{Z}{\sqrt{V/\nu}}$$
+
+sigue una distribución t de Student con v grados de libertad.
+
+**Principales características**
+
+**-Forma:** es simétrica respecto al cero, similar a la normal estándar, pero con colas más pesadas (mayor probabilidad en los extremos).
+
+**-Parámetro:** depende de los grados de libertad (vv); a mayor vv, la distribución se aproxima a la normal estándar N(0,1).
+
+**-Media:** 0 (para v\>1v \> 1).
+
+**-Varianza:** $\frac{v}{v-2}$ (para v\>2)
+
+**Usos principales**
+
+-Pruebas de hipótesis sobre medias (prueba t de Student)
+
+-Construcción de intervalos de confianza para la medias
+
+-Modelar incertidumbre en muestras pequeñas
+
+**Familia de Curvas para T de Student**
+
+```{r}
+set.seed(123)
+dfs <- c(3, 5, 10)          # grados de libertad a mostrar
+x_range <- seq(-5, 5, by = 0.01)
+df_t <- expand_grid(x = x_range, df = dfs) |>
+  mutate(dens = dt(x, df))
+ggplot(df_t, aes(x = x, y = dens, color = factor(df), group = df)) +
+  geom_line(size = 1) +
+  labs(    title = "Familia de curvas t-Student",    subtitle = "Diferentes grados de libertad (df)",    x = "x",
+    y = "Densidad",    color = "df"  ) +
+  theme_minimal(base_size = 12)
+```
+
+# .Ejercicio 6
+
+Encuentre las siguientes probabilidades utilizando la distribución t de Student:
+
+A)  Encuentre P(T \< 1.895) cuando v = 10.
+
+B)  Encuentre P(T \> 1.742) cuando v = 20.
+
+C)  Encuentre P(-1.645 \< T \< 2.315) cuando v = 15.
+
+D)  Encuentre P(T \> -1.985) cuando v = 14.
+
+## .Solución Incisos
+
+::::::: panel-tabset
+## Inciso A
+
+A)  Encuentre P(T \< 1.895) cuando v = 10.
+
+::: panel-tabset
+## Respuesta
+
+```{r}
+pt(1.895, df = 10)
+```
+
+Existe aproximadamente un 95.63% de probabilidad de que la variable t sea menor que 1.895 con 10 grados de libertad
+
+## Gráfica
+
+```{r}
+plot_t <- function(df, region = c("left", "right", "between"), 
+                   value1, value2 = NULL, title = "") {
+  x <- seq(-4, 4, length.out = 1000)
+  dens <- dt(x, df)
+  data <- data.frame(x = x, y = dens)
+
+  if(region == "left"){
+    data$shade <- ifelse(data$x <= value1, data$y, NA)
+  } else if(region == "right"){
+    data$shade <- ifelse(data$x >= value1, data$y, NA)
+  } else if(region == "between"){
+    data$shade <- ifelse(data$x >= value1 & data$x <= value2, data$y, NA)
+  }
+
+  ggplot(data, aes(x, y)) +
+    geom_line(color = "blue", size = 1) +
+    geom_area(aes(y = shade), fill = "red", alpha = 0.4) +
+    labs(
+      title = title,
+      subtitle = paste("Distribución t con v =", df),
+      x = "t",
+      y = "Densidad"
+    ) +
+    theme_minimal()
+}
+
+plot_t(
+  df = 10,
+  region = "left",
+  value1 = 1.895,
+  title = "a) P(T < 1.895), v = 10"
+)
+```
+
+La gráfica muestra la distribución t de Student con 10 grados de libertad. El área sombreada representa la probabilidad de que la variable t tome valores menores que 1.895, la cual es aproximadamente 0.9563 o 95.63%.
+:::
+
+## Inciso B
+
+B)  Encuentre P(T \> 1.742) cuando v = 20.
+
+::: panel-tabset
+## Respuesta
+
+```{r}
+pt(1.742, df = 20, lower.tail = FALSE)
+```
+
+Existe aproximadamente un 4.84% de probabilidad de que la variable t sea mayor que 1.742 con 20 grados de libertad.
+
+## Gráfica
+
+```{r}
+plot_t(
+  df = 20,
+  region = "right",
+  value1 = 1.742,
+  title = "b) P(T > 1.742), v = 20"
+)
+```
+
+La gráfica muestra la distribución t de Student con 20 grados de libertad. El área sombreada a la derecha de 1.742 representa la probabilidad de que la variable t sea mayor que ese valor, la cual es aproximadamente 0.0484 o 4.84%.
+:::
+
+## Inciso C
+
+C)  Encuentre P(-1.645 \< T \< 2.315) cuando v = 15.
+
+::: panel-tabset
+## Respuesta
+
+```{r}
+pt(2.315, df = 15) - pt(-1.645, df = 15)
+```
+
+Existe aproximadamente un 92.20% de probabilidad de que la variable t tome un valor entre −1.645 y 2.315 con 15 grados de libertad.
+
+## Gráfica
+
+```{r}
+plot_t(
+  df = 15,
+  region = "between",
+  value1 = -1.645,
+  value2 = 2.315,
+  title = "c) P(-1.645 < T < 2.315), v = 15"
+)
+```
+
+La gráfica muestra la distribución t de Student con 15 grados de libertad. El área sombreada entre −1.645 y 2.315 representa la probabilidad de que la variable t tome valores dentro de ese intervalo, la cual es aproximadamente 0.9220 o 92.20%.
+:::
+
+## Inciso D
+
+D)  Encuentre P(T \> -1.985) cuando v = 14.
+
+::: panel-tabset
+## Respuesta
+
+```{r}
+pt(-1.985, df = 14, lower.tail = FALSE)
+```
+
+Existe aproximadamente un 96.64% de probabilidad de que la variable t sea mayor que −1.985 con 14 grados de libertad.
+
+## Gráfica
+
+```{r}
+plot_t(
+  df = 14,
+  region = "right",
+  value1 = -1.985,
+  title = "d) P(T > -1.985), v = 14"
+)
+```
+
+La gráfica muestra la distribución t de Student con 14 grados de libertad. El área sombreada a la derecha de −1.985 representa la probabilidad de que la variable t tome valores mayores que ese número, la cual es aproximadamente 0.9664 o 96.64%.
+:::
+:::::::
+
+# .Ejercicio 7
+
+Dada una muestra aleatoria de tamaño 30 de una distribución normal, encuentre k tal que:
+
+A)  P(-1.725 \< T \< k) = 0.945
+
+B)  P(k \< T \< 2.415) = 0.085
+
+C)  P(-k \< T \< k) = 0.92
+
+## .Solución Incisos
+
+:::::: panel-tabset
+## Inciso A
+
+A)  P(-1.725 \< T \< k) = 0.945
+
+::: panel-tabset
+## Respuesta
+
+```{r}
+v <- 30 - 1
+
+p_left <- pt(-1.725, df = v)   # Probabilidad acumulada en -1.725
+
+target <- 0.945 + p_left       # Acumulada deseada
+
+k_a <- qt(target, df = v)
+
+k_a
+```
+
+El resultado obtenido para k aproximadamente 2.59 indica el valor límite superior que permite que la probabilidad entre −1.725 y k sea igual a 0.945 en una distribución t de Student con 29 grados de libertad.
+
+## Gráfica
+
+```{r}
+# Grados de libertad
+v <- 29
+
+# Valor de k del inciso A
+k_a <- 2.590
+
+# Valores para la gráfica
+x <- seq(-4, 4, length = 500)
+dens <- dt(x, df = v)
+
+# Data frame
+df_plot <- data.frame(x, dens)
+
+# Función para sombrear la región
+shade_region <- function(a, b, df, title){
+  ggplot(df, aes(x, dens)) +
+    geom_line(color = "blue") +
+    geom_area(data = subset(df, x >= a & x <= b),
+              aes(x = x, y = dens),
+              fill = "skyblue", alpha = 0.5) +
+    labs(title = title,
+         x = "T",
+         y = "Densidad") +
+    theme_minimal()
+}
+
+# Gráfica del inciso A
+plot_a <- shade_region(-1.725, k_a, df_plot,
+                       "a) P(-1.725 < T < k) = 0.945")
+
+plot_a
+```
+
+La gráfica representa la distribución t de Student con 29 grados de libertad. El área sombreada indica la probabilidad de que T se encuentre entre −1.725 y k, la cual es 0.945 o 94.5%. Esto muestra que casi todos los valores de la distribución están dentro de ese intervalo.
+:::
+
+## Inciso B
+
+B)  P(k \< T \< 2.415) = 0.085
+
+::: panel-tabset
+## Respuesta
+
+```{r}
+# Grados de libertad
+v <- 29
+
+# Probabilidad acumulada hasta 2.415
+p_2415 <- pt(2.415, df = v)
+
+# Probabilidad acumulada hasta k
+p_k <- p_2415 - 0.085
+
+# Valor de k
+k_b <- qt(p_k, df = v)
+
+k_b
+```
+
+El resultado k≈1.33 indica el valor a partir del cual la probabilidad de que la variable T esté entre 1.34 y 2.415 es igual a 0.085 o 8.5%.
+
+## Gráfica
+
+```{r}
+# Grados de libertad
+v <- 29
+
+# Valor de k del inciso B
+k_b <- 1.34
+
+# Valores para la gráfica
+x <- seq(-4, 4, length = 500)
+dens <- dt(x, df = v)
+
+# Data frame
+df_plot <- data.frame(x, dens)
+
+# Función para sombrear
+shade_region <- function(a, b, df, title){
+  ggplot(df, aes(x, dens)) +
+    geom_line(color = "blue") +
+    geom_area(data = subset(df, x >= a & x <= b),
+              aes(x = x, y = dens),
+              fill = "skyblue", alpha = 0.5) +
+    labs(title = title,
+         x = "T",
+         y = "Densidad") +
+    theme_minimal()
+}
+
+# Gráfica inciso B
+plot_b <- shade_region(k_b, 2.415, df_plot,
+                       "b) P( k < T < 2.415) = 0.085")
+
+plot_b
+```
+
+La gráfica muestra la distribución t de Student con 29 grados de libertad. El área sombreada representa la probabilidad de 0.085 o 8.5% de que la variable T tome valores entre 1.34 y 2.415. Esto indica que solo una pequeña parte de los valores de la distribución se encuentra en ese intervalo.
+:::
+
+## Inciso C
+
+C)  P(-k \< T \< k) = 0.92
+
+::: panel-tabset
+## Respuesta
+
+```{r}
+# Grados de libertad
+v <- 29
+
+# Valor de k para el inciso C
+k_c <- qt(0.96, df = v)
+
+k_c
+```
+
+El resultado k≈1.81 indica que existe un 92% de probabilidad de que la variable T se encuentre entre −1.81 y 1.81 en la distribución t de Student con 29 grados de libertad.
+
+## Gráfica
+
+```{r}
+# Grados de libertad
+v <- 29
+
+# Valor de k del inciso C
+k_c <- 1.81
+
+# Valores para la gráfica
+x <- seq(-4, 4, length = 500)
+dens <- dt(x, df = v)
+
+# Data frame
+df_plot <- data.frame(x, dens)
+
+# Función para sombrear
+shade_region <- function(a, b, df, title){
+  ggplot(df, aes(x, dens)) +
+    geom_line(color = "blue") +
+    geom_area(data = subset(df, x >= a & x <= b),
+              aes(x = x, y = dens),
+              fill = "skyblue", alpha = 0.5) +
+    labs(title = title,
+         x = "T",
+         y = "Densidad") +
+    theme_minimal()
+}
+
+# Gráfica inciso C
+plot_c <- shade_region(-k_c, k_c, df_plot,
+                       "c) P(-k < T < k ) = 0.92")
+
+plot_c
+```
+
+La gráfica muestra la distribución t de Student con 29 grados de libertad. El área sombreada representa el 92% de probabilidad de que la variable T tome valores entre −1.81 y 1.81, indicando que la mayor parte de los valores se concentra alrededor del centro de la distribución.
+:::
+::::::
+
+# .Distribución F de Fisher
+
+La distribución F, también conocida como F de Fisher-Snedecor, es una distribución de probabilidad continua que surge a partir de la razón entre dos variables aleatorias chi-cuadrado normalizadas por sus grados de libertad.
+
+**Definición formal**
+
+Si:
+
+\-$X \sim \chi^2_{v_1}$ (una chi-cuadrado con v1 grados de libertad),
+
+\-$Y \sim \chi^2_{v_2}$ (otra chi-cuadrado con v2 grados de libertad), y $X$ y $Y$ son independientes,
+
+entonces la variable:
+
+$$F=\frac{(X/v_1)}{(Y/v_2)}$$
+
+sigue una distribución F con $(v_1,v_2)$ grados de libertad.
+
+**Propiedades principales**
+
+**1.Soporte:** $F > 0$, es decir, solo toma valores positivos.
+
+**2.Asimétrica:** la curva de densidad es sesgada a la derecha, especialmente para pocos grados de libertad.
+
+**3.Esperanza matemática:**
+
+$$E(F)=\frac{v_2}{v_2-2}, \quad \text{para } v_2>2$$ **4.Varianza:**
+
+$$\operatorname{Var}(F)=\frac{2v_2^2(v_1+v_2-2)}{v_1(v_2-2)^2(v_2-4)}, \quad \text{para } v_2>4$$
+
+**5.**Cuando los grados de libertad son grandes, la distribución F tiende a concentrarse cerca de 1.
+
+**Usos más comunes**
+
+**1.Análisis de Varianza (ANOVA):** se utiliza para contrastar si varias medias poblacionales son iguales.
+
+**2.Pruebas de hipótesis sobre varianzas:** por ejemplo, para comparar si dos poblaciones tienen varianzas iguales.
+
+**3.Regresión lineal:** la prueba F sirve para evaluar la significancia global del modelo.
+
+**Familia de Curvas F de Fisher**
+
+```{r}
+x <- seq(0, 5, length.out = 500)
+df_combinations <- list(
+  c(1, 5),
+  c(2, 10),
+  c(5, 10),
+  c(10, 20)
+)
+df <- data.frame()
+for (df_pair in df_combinations) {
+  v1 <- df_pair[1]
+  v2 <- df_pair[2]
+  dens <- df(x, df1 = v1, df2 = v2) # función de densidad de la distribución F
+  df <- rbind(df, data.frame(x = x, y = dens,
+                             label = paste0("v1=", v1, ", v2=", v2)))
+}
+ggplot(df, aes(x = x, y = y, color = label)) +
+  geom_line(size = 1) +
+  labs(title = "Familia de curvas de la distribución F",       x = "x",       y = "Densidad",
+       color = "Grados de libertad") +
+  theme_minimal(base_size = 14)
+```
+
+# .Ejercicio 8
+
+Para una distribución F encuentre:
+
+A) f₀.₀₅ con ν₁ = 9 y ν₂ = 18
+
+B) f₀.₀₁ con ν₁ = 12 y ν₂ = 10
+
+C) f₀.₁₀ con ν₁ = 20 y ν₂ = 25
+
+D) f₀.₉₅ con ν₁ = 16 y ν₂ = 30
+
+E) f₀.₉₉ con ν₁ = 35 y ν₂ = 14
+
+## .Solución Incisos
+
+:::::::: panel-tabset
+## Inciso A
+
+A) f₀.₀₅ con ν₁ = 9 y ν₂ = 18
+
+::: panel-tabset
+## Respuesta
+
+```{r}
+qf(0.95, df1 = 9, df2 = 18)
+```
+
+El valor crítico f0.05 (9,18)=2.456 indica el punto de corte superior de la distribución F con 9 y 18 grados de libertad, dejando un 5% del área en la cola derecha
+
+## Gráfica
+
+```{r}
+library(ggplot2)
+
+x <- seq(0, 5, length.out = 1000)
+
+v1 <- 9
+v2 <- 18
+
+fc <- qf(0.95, df1 = v1, df2 = v2)
+
+df_plot <- data.frame(
+  x = x,
+  y = df(x, df1 = v1, df2 = v2)
+)
+
+ggplot(df_plot, aes(x, y)) +
+  geom_line(color = "blue", size = 1.2) +
+  geom_area(data = subset(df_plot, x >= fc),
+            fill = "red", alpha = 0.4) +
+  geom_vline(xintercept = fc,
+             color = "red",
+             linetype = "dashed",
+             size = 1) +
+  labs(title = "Distribución F: f0.05(9,18)",
+       x = "x",
+       y = "Densidad") +
+  theme_minimal()
+```
+
+La gráfica muestra una distribución F con la región crítica en la cola derecha. El área sombreada representa el 5% de probabilidad.
+
+:::
+
+## Inciso B
+
+B) f₀.₀₁ con ν₁ = 12 y ν₂ = 10
+
+::: panel-tabset
+## Respuesta
+
+```{r}
+qf(0.99, df1 = 12, df2 = 10)
+```
+
+El valor f0.01 (12,10)=4.705 representa un valor crítico alto, donde solo el 1% de los valores de la distribución F quedan a la derecha.
+
+## Gráfica
+
+```{r}
+library(ggplot2)
+
+x <- seq(0, 8, length.out = 1000)
+
+v1 <- 12
+v2 <- 10
+
+fc <- qf(0.99, df1 = v1, df2 = v2)
+
+df_plot <- data.frame(
+  x = x,
+  y = df(x, df1 = v1, df2 = v2)
+)
+
+ggplot(df_plot, aes(x, y)) +
+  geom_line(color = "darkgreen", size = 1.2) +
+  geom_area(data = subset(df_plot, x >= fc),
+            fill = "orange", alpha = 0.4) +
+  geom_vline(xintercept = fc,
+             color = "red",
+             linetype = "dashed",
+             size = 1) +
+  labs(title = "Distribución F: f0.01(12,10)",
+       x = "x",
+       y = "Densidad") +
+  theme_minimal()
+```
+
+La gráfica presenta una cola derecha más pequeña, ya que solo el 1% de los valores quedan en la región crítica.
+
+:::
+
+## Inciso C
+
+C) f₀.₁₀ con ν₁ = 20 y ν₂ = 25
+
+::: panel-tabset
+## Respuesta
+
+```{r}
+qf(0.90, df1 = 20, df2 = 25)
+```
+
+El resultado f0.10 (20,25)=1.717 señala el punto que deja un 10% de probabilidad en la cola derecha de la distribución F.
+
+## Gráfica
+
+```{r}
+library(ggplot2)
+
+x <- seq(0, 3, length.out = 1000)
+
+v1 <- 20
+v2 <- 25
+
+fc <- qf(0.90, df1 = v1, df2 = v2)
+
+df_plot <- data.frame(
+  x = x,
+  y = df(x, df1 = v1, df2 = v2)
+)
+
+ggplot(df_plot, aes(x, y)) +
+  geom_line(color = "purple", size = 1.2) +
+  geom_area(data = subset(df_plot, x >= fc),
+            fill = "pink", alpha = 0.4) +
+  geom_vline(xintercept = fc,
+             color = "red",
+             linetype = "dashed",
+             size = 1) +
+  labs(title = "Distribución F: f0.10(20,25)",
+       x = "x",
+       y = "Densidad") +
+  theme_minimal()
+```
+
+La región sombreada indica el 10% de probabilidad en la cola derecha de la distribución F.
+:::
+
+## Inciso D
+
+D) f₀.₉₅ con ν₁ = 16 y ν₂ = 30
+
+::: panel-tabset
+## Respuesta
+
+```{r}
+qf(0.05, df1 = 16, df2 = 30)
+```
+
+El valor f0.95(16,30)=0.455 corresponde a un punto crítico ubicado en la parte izquierda de la distribución F, dejando el 95% del área acumulada a la derecha.
+
+## Gráfica
+
+```{r}
+library(ggplot2)
+
+x <- seq(0, 3, length.out = 1000)
+
+v1 <- 16
+v2 <- 30
+
+fc <- qf(0.05, df1 = v1, df2 = v2)
+
+df_plot <- data.frame(
+  x = x,
+  y = df(x, df1 = v1, df2 = v2)
+)
+
+ggplot(df_plot, aes(x, y)) +
+  geom_line(color = "brown", size = 1.2) +
+  geom_area(data = subset(df_plot, x <= fc),
+            fill = "yellow", alpha = 0.5) +
+  geom_vline(xintercept = fc,
+             color = "red",
+             linetype = "dashed",
+             size = 1) +
+  labs(title = "Distribución F: f0.95(16,30)",
+       x = "x",
+       y = "Densidad") +
+  theme_minimal()
+```
+
+La gráfica muestra la región crítica en la cola izquierda, donde el área sombreada representa el 5% inicial de la distribución.
+:::
+
+## Inciso E
+
+E) f₀.₉₉ con ν₁ = 35 y ν₂ = 14
+
+::: panel-tabset
+## Respuesta
+
+```{r}
+qf(0.01, df1 = 35, df2 = 14)
+```
+
+El resultado f0.99(35,14)=0.378 indica un valor muy pequeño de la distribución F, ya que el 99% del área acumulada se encuentra hacia la derecha.
+
+## Gráfica
+
+```{r}
+library(ggplot2)
+
+x <- seq(0, 2, length.out = 1000)
+
+v1 <- 35
+v2 <- 14
+
+fc <- qf(0.01, df1 = v1, df2 = v2)
+
+df_plot <- data.frame(
+  x = x,
+  y = df(x, df1 = v1, df2 = v2)
+)
+
+ggplot(df_plot, aes(x, y)) +
+  geom_line(color = "black", size = 1.2) +
+  geom_area(data = subset(df_plot, x <= fc),
+            fill = "skyblue", alpha = 0.5) +
+  geom_vline(xintercept = fc,
+             color = "red",
+             linetype = "dashed",
+             size = 1) +
+  labs(title = "Distribución F: f0.99(35,14)",
+       x = "x",
+       y = "Densidad") +
+  theme_minimal()
+```
+
+La región sombreada está muy cerca de cero porque corresponde a una probabilidad acumulada muy grande del 99%.
+:::
+::::::::
+
+# .Teorema del Límite Central
+
+El Teorema del Límite Central (TLC) es uno de los conceptos más importantes en estadística. En términos simples, establece que la **distribución de la media de una muestra** se aproxima a una **distribución normal** a medida que el tamaño de la muestra aumenta, sin importar la forma de la distribución original de la población.
+
+**Concepto y Analogía**
+
+Imagina que tienes una población con una distribución extraña, por ejemplo muy sesgada. Si tomas una muestra grande y calculas su media, esa media se comporta de manera predecible. Si repites esto muchas veces, las medias formarán una distribución aproximadamente normal.
+
+Una analogía es la de los dados: un solo dado es uniforme, pero al sumar muchos resultados, la distribución se aproxima a una campana, donde los valores centrales son más probables que los extremos.
+
+**Puntos Clave del Teorema**
+
+**1.Forma de la Distribución de Muestreo:**La distribución de las medias de la muestra se vuelve normal, sin importar si la población original era normal, sesgada, uniforme o de cualquier otra forma.
+  
+
+**2.Tamaño de la Muestra (n):**La aproximación a la normalidad es más precisa a medida que el tamaño de la muestra (n) aumenta. Generalmente, una muestra de $n≥30$ es considerada suficiente para que la aproximación sea válida.
+  
+
+**3.Relación con la Media de la Población:**La media de la distribución de muestreo de las medias es igual a la media de la población $(\mu_{\bar{x}})$  es igual a la media de la población  $(\mu)$.
+
+$$\mu_{\bar{x}} = \mu$$
+
+**4.Relación con la Desviación Estándar de la Población:**La desviación estándar de la distribución de muestreo de las medias, llamada **error estándar** $\sigma_{\bar{x}}$,  es igual a la desviación estándar de la población $\sigma$ dividida por la raíz cuadrada del tamaño de la muestra (n).
+
+$$\sigma_{\bar{x}} = \frac{\sigma}{\sqrt{n}}$$
+
+Esto significa que, a medida que el tamaño de la muestra aumenta, el error estándar disminuye, y las medias de las muestras se agrupan más estrechamente alrededor de la media de la población.
+
+**Importancia**
+
+El Teorema del Límite Central es fundamental porque permite utilizar la **distribución normal** (que es fácil de trabajar) para hacer inferencias sobre la media de la población, incluso cuando no se conoce la distribución de la población original. Esto es la base para muchas pruebas estadísticas, como los intervalos de confianza y las pruebas de hipótesis.
+
+**Simulación para la Distribución Binomial**
+
+**Distribución Binomial Original**
+
+```{r}
+k <- 10      # Número de ensayos de la binomial
+p <- 0.35    # Probabilidad de éxito
+poblacion <- data.frame(x = 0:k,probabilidad = dbinom(0:k, size = k, prob = p))
+ggplot(poblacion, aes(x = x, y = probabilidad)) +
+  geom_bar(stat = "identity", fill = "#91cc02", alpha = 0.8) +
+  labs( title = "Distribución Binomial Original",   x = "Número de Éxitos",    y = "Probabilidad" ) +
+  theme_minimal()
+```
+
+**Distribución de las Medias Muestrales**
+
+```{r}
+set.seed(123)
+k <- 10      # Número de ensayos de la binomial
+p <- 0.35    # Probabilidad de éxito
+n <- 30      # Tamaño de la muestra
+R <- 10000   # Número de repeticiones
+medias_muestrales <- replicate(R, {
+  muestra <- rbinom(n, size = k, prob = p)
+  mean(muestra)
+})
+df_medias <- data.frame(media = medias_muestrales)
+ggplot(df_medias, aes(x = media)) +
+  geom_histogram(aes(y = after_stat(density)), bins = 30, fill = "#91cc02", color = "white", alpha = 0.8) +
+  stat_function(fun = dnorm, args = list(mean = mean(df_medias$media), sd = sd(df_medias$media)), color = "darkblue", size = 1.5, linetype = "dashed") +
+  labs(  title = "Distribución de las Medias Muestrales",  x = "Media de la Muestra",  y = "Densidad") +
+  theme_minimal()
+```
+
+**Simulación para la Distribución de Poisson**
+
+**Distribución de Poisson Original**
+
+```{r}
+set.seed(123)
+lambda <- 3.5
+original_dist <- data.frame(  x = 0:15,  probability = dpois(0:15, lambda = lambda))
+ggplot(original_dist, aes(x = x, y = probability)) +
+  geom_bar(stat = "identity", fill = "#fd1ebc", width = 0.5) +
+  labs(   title = "Distribución de Poisson original", x = "Number of Events",  y = "Probability") +
+  theme_minimal()
+```
+
+**Distribución de las Medias Muestrales**
+
+```{r}
+n <- 30 
+R <- 10000 
+sample_means <- replicate(R, {
+  sample_data <- rpois(n, lambda = lambda)
+  mean(sample_data)
+})
+df_sample_means <- data.frame(mean = sample_means)
+ggplot(df_sample_means, aes(x = mean)) +
+  geom_histogram(aes(y = after_stat(density)), bins = 30, fill = "#fd1ebc", color = "white", alpha = 0.8) +
+  stat_function(fun = dnorm, args = list(mean = mean(df_sample_means$mean), sd = sd(df_sample_means$mean)), color = "darkblue", size = 1.2, linetype = "dashed") +
+  labs(  title = "Distribución de las Medias Muestrales",  x = "Sample Mean", y = "Density" ) +
+  theme_minimal()
+```
+
+**Simulación para la Distribución Hipergeométrica**
+
+**Distribución Hipergeométrica Original**
+
+```{r}
+N <- 1000  # Tamaño de la población
+K <- 350   # Número de éxitos en la población
+n <- 30    # Tamaño de la muestra
+original_dist <- data.frame( exitos = 0:n, probabilidad = dhyper(x = 0:n, m = K, n = N - K, k = n)
+)
+ggplot(original_dist, aes(x = exitos, y = probabilidad)) +
+  geom_bar(stat = "identity", fill = "#8d8dad", width = 0.5) +
+  labs(    title = "Distribución Hipergeométrica Original",   x = "Número de Éxitos en la Muestra",    y = "Probabilidad"  ) +
+  theme_minimal()
+```
+
+**Distribución de las Medias Muestrales**
+
+```{r}
+set.seed(123)
+n <- 30      # Tamaño de la muestra
+R <- 10000   # Número de repeticiones
+medias_muestrales <- replicate(R, {
+  exitos_muestra <- rhyper(nn = 1, m = K, n = N - K, k = n)
+  exitos_muestra / n
+})
+df_medias <- data.frame(media = medias_muestrales)
+ggplot(df_medias, aes(x = media)) +
+  geom_histogram(aes(y = after_stat(density)), bins = 30, fill = "#8d8dad", color = "white", alpha = 0.8) +
+  stat_function(fun = dnorm, args = list(mean = mean(df_medias$media), sd = sd(df_medias$media)), color = "darkblue", size = 1.2, linetype = "dashed") +
+  labs(  title = "Distribución de las Medias Muestrales",   x = "Media de la Muestra",  y = "Densidad"  ) +
+  theme_minimal()
+```
+
+**Simulación para la Distribución Exponencial**
+
+**Distribución Exponencial Original**
+
+```{r}
+# Librerías
+library(ggplot2)
+
+# Parámetro lambda
+lambda <- 0.5
+
+# Intervalo para sombrear
+a <- 2
+b <- 6
+
+# Valores de x
+x <- seq(0, 15, by = 0.01)
+
+# Data frame principal
+datos <- data.frame(
+  tiempo = x,
+  densidad = dexp(x, rate = lambda)
+)
+
+# Área sombreada
+area <- subset(datos, tiempo >= a & tiempo <= b)
+
+# Gráfica
+ggplot(datos, aes(x = tiempo, y = densidad)) +
+  
+  # Curva exponencial
+  geom_line(linewidth = 1) +
+  
+  # Área sombreada
+  geom_area(
+    data = area,
+    aes(x = tiempo, y = densidad),
+    alpha = 0.4
+  ) +
+  
+  # Títulos y etiquetas
+  labs(
+    title = "Distribución Exponencial",
+    subtitle = paste("λ =", lambda),
+    x = "Tiempo",
+    y = "Densidad de probabilidad"
+  ) +
+  
+  # Tema
+  theme_minimal(base_size = 14)
+```
+
+**Distribución de las Medias Muestrales**
+
+```{r}
+# Librerías
+library(ggplot2)
+
+# Parámetros de la distribución exponencial
+lambda <- 0.5
+
+# Tamaño de muestra
+n <- 30
+
+# Número de simulaciones
+simulaciones <- 10000
+
+# Generar medias muestrales
+medias <- replicate(
+  simulaciones,
+  mean(rexp(n, rate = lambda))
+)
+
+# Data frame
+datos <- data.frame(media = medias)
+
+# Histograma de las medias muestrales
+ggplot(datos, aes(x = media)) +
+  
+  geom_histogram(
+    aes(y = ..density..),
+    bins = 40,
+    color = "black",
+    fill = "skyblue"
+  ) +
+  
+  # Curva normal teórica
+  stat_function(
+    fun = dnorm,
+    args = list(
+      mean = 1/lambda,
+      sd = (1/lambda) / sqrt(n)
+    ),
+    linewidth = 1
+  ) +
+  
+  labs(
+    title = "Simulación del Teorema Central del Límite",
+    subtitle = paste(
+      "Distribución exponencial con λ =", lambda,
+      "| n =", n
+    ),
+    x = "Media muestral",
+    y = "Densidad"
+  ) +
+  
+  theme_minimal(base_size = 14)
+```
+
+
